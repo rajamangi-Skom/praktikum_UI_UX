@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Membaca Input Nama</title>
+</head>
+<body>
+    <h1>Sapaan</h1>
+
+    <label for="nama">Masukkan nama:</label>
+    <input type="text" id="nama">
+
+    <p id="pesan">Halo!</p>
+
+    <script>
+        const inputNama = document.getElementById("nama");
+        const pesan = document.getElementById("pesan");
+
+        function tampilkanSapaan() {
+            const nama = inputNama.value.trim();
+
+            if (nama === "") {
+                pesan.textContent = "Silakan masukkan nama.";
+            } else {
+                pesan.textContent = "Halo, " + nama + "!";
+            }
+        }
+
+        inputNama.addEventListener("input", tampilkanSapaan);
+    </script>
+</body>
+</html>

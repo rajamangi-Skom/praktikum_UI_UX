@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Daftar Mahasiswa</title>
+</head>
+<body>
+    <h1>Daftar Mahasiswa</h1>
+
+    <input type="text" id="namaMahasiswa"
+           placeholder="Masukkan nama mahasiswa">
+
+    <button id="btnTambah">Tambah</button>
+
+    <ul id="daftarMahasiswa"></ul>
+
+    <script>
+        const input = document.getElementById("namaMahasiswa");
+        const tombolTambah = document.getElementById("btnTambah");
+        const daftar = document.getElementById("daftarMahasiswa");
+
+        tombolTambah.addEventListener("click", function() {
+            const nama = input.value.trim();
+
+            if (nama === "") {
+                alert("Nama mahasiswa tidak boleh kosong!");
+                return;
+            }
+
+            const item = document.createElement("li");
+            const tombolHapus = document.createElement("button");
+
+            item.textContent = nama + " ";
+
+            tombolHapus.textContent = "Hapus";
+
+            tombolHapus.addEventListener("click", function() {
+                item.remove();
+            });
+
+            item.appendChild(tombolHapus);
+            daftar.appendChild(item);
+
+            input.value = "";
+        });
+    </script>
+</body>
+</html>

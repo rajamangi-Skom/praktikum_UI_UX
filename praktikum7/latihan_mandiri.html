@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Form Penilaian Mahasiswa</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 480px;
+      margin: 30px auto;
+      padding: 0 15px;
+    }
+
+    h1 {
+      font-size: 1.4rem;
+    }
+
+    input {
+      padding: 5px;
+      margin-left: 5px;
+    }
+
+    button {
+      padding: 6px 14px;
+      cursor: pointer;
+    }
+
+    #pesan {
+      color: red;
+    }
+
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      margin-top: 15px;
+    }
+
+    th,
+    td {
+      border: 1px solid #999;
+      padding: 6px;
+      text-align: left;
+    }
+
+    th {
+      background: #eee;
+      color: #000;
+    }
+  </style>
+</head>
+<body>
+  <h1>Form Penilaian Mahasiswa</h1>
+
+  <p>
+    <label for="nama">Nama:</label>
+    <input type="text" id="nama">
+  </p>
+  <p>
+    <label for="nilai">Nilai (0-100):</label>
+    <input type="number" id="nilai">
+  </p>
+  <button id="btnProses">Proses Nilai</button>
+
+  <p id="pesan"></p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Nama</th>
+        <th>Nilai</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody id="isiTabel"></tbody>
+  </table>
+
+  <script>
+    function tentukanStatus(nilai) {
+      if (nilai >= 60) {
+        return "Lulus";
+      }
+      return "Tidak Lulus";
+    }
+
+    document.getElementById("btnProses").addEventListener("click", function () {
+      const nama = document.getElementById("nama").value.trim();
+      const teksNilai = document.getElementById("nilai").value.trim();
+      const pesan = document.getElementById("pesan");
+
+      pesan.textContent = "";
+
+
+      if (nama === "") {
+        pesan.textContent = "Nama wajib diisi";
+        return;
+      }
+      if (teksNilai === "") {
+        pesan.textContent = "Nilai wajib diisi";
+        return;
+      }
+      const nilai = Number(teksNilai);
+      if (isNaN(nilai) || nilai < 0 || nilai > 100) {
+        pesan.textContent = "Nilai harus 0-100";
+        return;
+      }
+
+      const status = tentukanStatus(nilai);
+      const baris = document.createElement("tr");
+      [nama, nilai, status].forEach(function (isi) {
+        const sel = document.createElement("td");
+        sel.textContent = isi;
+        baris.appendChild(sel);
+      });
+      document.getElementById("isiTabel").appendChild(baris);
+    });
+  </script>
+</body>
+</html>
