@@ -5,25 +5,25 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Tugas Mandiri</title>
   </head>
-  <h2>Praktikum JavaScript</h2>
-  <p>Hasil didalam console (F12)</p>
   <body>
+    <h2>Praktikum JavaScript</h2>
+    <p>Hasil di dalam console (F12)</p>
     <script>
-      const tugas = 50;
+      const nama = "Raja";
+      const tugas = 90;
       const uts = 50;
       const uas = 50;
 
-      let rumusTugas = 30 / 100;
-      let rumusUts = 30 / 100;
-      let rumusUas = 40 / 100;
+      const bobotTugas = 0.3;
+      const bobotUts = 0.3;
+      const bobotUas = 0.4;
 
-      const nilaiAkhir = tugas * rumusTugas + uts * rumusUts + uas * rumusUas;
+      const nilaiAkhir = tugas * bobotTugas + uts * bobotUts + uas * bobotUas;
+      const status = nilaiAkhir >= 60 ? "Lulus" : "Tidak Lulus";
 
-      if (nilaiAkhir >= 60) {
-        console.log(`Lulus dengan nilai : ${nilaiAkhir}`);
-      } else {
-        console.log(`Tidak lulus dengan nilai : ${nilaiAkhir}`);
-      }
+      console.log(`Mahasiswa dengan nama : ${nama}`);
+      console.log(`Nilai Akhir : ${nilaiAkhir}`);
+      console.log(`Status Kelulusan : ${status}`);
     </script>
   </body>
 </html>

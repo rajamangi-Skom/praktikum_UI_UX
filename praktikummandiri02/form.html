@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title></title>
+</head>
+
+<body>
+  <h1>Black goese bistro | Pizza-on-Demand</h1>
+  <p>
+    Our 12&quot; wood-fired pizzas are available for delivery.
+  </p>
+  
+  <form action="http://blackgoosebistro.com/pizza.php" method="post">
+    <fieldset>
+      <legend>Your Information</legend>
+      
+      <p><label for="name">Name:</label>
+        <input type="text" id="name" name="name">
+      </p>
+      
+      <p><label for="address">Address:</label>
+        <input type="text" id="address" name="address">
+      </p>
+      
+      <p><label for="phone">Phone:</label>
+        <input type="tel" id="phone" name="phone">
+      </p>
+      
+      <p><label for="Email">Email:</label>
+        <input type="email" id="email" name="email">
+      </p>
+      
+      <p>
+        <label for="intruction">delivery intruction:</label><br>
+        <textarea id="intructions" 
+        rows="4"
+        cols="58" 
+        maxlength="400"
+        placeholder="no more than 400 characters.">
+        </textarea>
+      </p>
+      
+    </fieldset>
+    <fieldset>
+        <legend>design your dream pizza</legend>
+      <p>pizza specs</p>
+      <p>pilih 1:</p>
+
+      <p>
+         <input type="radio"id= "classic" name="crut"
+         value="Classic white" required>
+         <label for="Classic">Classic white<label><br>
+
+         <input type="radio"id= "classic" name="crut"
+         value="Classic Blue" required>
+         <label for="Classic">Classic Blue<label><br>
+         
+         <input type="radio"id= "classic" name="crut"
+         value="Classic red" required>
+         <label for="Classic">Classic Red<label><br>
+         
+         <input type="radio"id= "classic" name="crut"
+         value="Classic yellow" required>
+         <label for="Classic">Classic Yellow<label><br>
+        </p>
+        
+        <p>Toping</p>
+        
+        <p>
+          <input type="checkbox" id="redsauce" name="toping" value="Red Sauce" checked>
+          <label for="redsauce">Red Sauce</label>
+          <input type="checkbox" id="whitesauce" name="toping" value="Red Sauce" checked>
+          <label for="redsauce">White Sauce</label>
+          <input type="checkbox" id="barberque" name="toping" value="Red Sauce" checked>
+          <label for="redsauce">Barberque</label>
+          <input type="checkbox" id="mushroom" name="toping" value="Red Sauce" checked>
+          <label for="redsauce">Mushroom</label>
+          <input type="checkbox" id="blackpaper" name="toping" value="Red Sauce" checked>
+          <label for="redsauce">Black Paper</label>
+        </p>
+        
+        <p>
+          <label for="quantity">quantity</label>
+          <input type="number" id="quantity" name="quantity" min="1" max="10">
+        </p>
+    </fieldset>
+    <p>
+      <input type="submit" value="submit">
+      <input type="reset" value="reset">
+    </p>
+  </form>
+</body>
+</html>
